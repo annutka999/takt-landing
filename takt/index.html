@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ТАКТ — артефакт</title>
+<style>
+:root{--bg:#ebe7dc;--fg:#27292b;--mid:#8a8e86;--cool:#c3cbd0;--warm:#efe2c6;--touch:#a8453a;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--fg);font:20px/1.5 Georgia,'Times New Roman',serif;padding-bottom:84px;overflow-x:clip}
+button{font:13px 'Courier New',monospace;color:inherit;background:none;border:1.5px solid currentColor;padding:.6em 1em;cursor:pointer;letter-spacing:.04em}
+button:hover:not(:disabled){background:var(--fg);color:var(--bg)}a{color:inherit}:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.k,.mono{font:12px/1.5 'Courier New',monospace;letter-spacing:.07em;text-transform:uppercase}
+.sc{position:relative;padding:14vh 6vw}.in{max-width:760px;margin:0 auto}.big{font-size:clamp(24px,3.2vw,40px);line-height:1.22}
+.dark{background:#27292b;color:#ebe7dc}.olive{background:#c5c7b0}.grey{background:#b9c2c7}.paper{background:#f3efe4}
+.hold{position:relative;overflow:hidden}.hold::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:currentColor}.hold.h::after{width:100%;transition:width .6s linear}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);color:var(--fg);border-top:1.5px solid var(--fg);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));display:flex;gap:12px;align-items:center}#bar .mono{flex:1;opacity:.7;text-transform:none}
+header#top{position:relative;max-width:none;padding:0;min-height:100svh;overflow:hidden;background:#e9e4d8}header#top .bg{position:absolute;inset:0;width:100%;height:100%}
+.hin{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:2vw;min-height:100svh;padding:clamp(28px,5vw,64px) clamp(22px,5vw,72px) 96px;max-width:1500px;margin:0 auto}
+.hl{align-self:center}#ttl{display:block;width:clamp(270px,40vw,600px);height:auto;margin:0 0 clamp(22px,4vh,44px)}.dt{fill:var(--fg)}.tc{fill:var(--touch);transition:fill .9s}body.pn .tc{fill:var(--fg)}
+.lede{font:400 clamp(21px,2.3vw,31px)/1.28 Georgia,serif;max-width:25em;margin:0 0 14px;letter-spacing:-.005em}.out{font:italic 400 clamp(17px,1.6vw,21px)/1.4 Georgia,serif;max-width:27em;margin:0 0 clamp(22px,4vh,38px);color:#4a4d4a}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}.primary{background:var(--fg);color:#ece8dd;border:0;padding:1.05em 1.7em;font:14px 'Courier New',monospace;letter-spacing:.08em;text-transform:uppercase}.primary:hover{background:#3a3d3f;color:#fff}.sim{font:12px/1.4 'Courier New',monospace;color:#4a4d4a;max-width:17em}
+.hr{position:relative;align-self:center;display:flex;flex-direction:column;align-items:center}#pinwrap{width:min(112%,840px);margin-right:-6%;will-change:transform}.hint{font:12px 'Courier New',monospace;letter-spacing:.06em;text-transform:uppercase;color:#4a4d4a;margin:2px 0 0}
+#duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 0 22px;max-width:34em}#duo q{display:block;quotes:none;font:italic 22px/1.2 Georgia,serif;margin:6px 0}#duo p{font:14px/1.4 'Courier New',monospace;margin:0}.v3 .lede{font-size:clamp(19px,1.9vw,25px)}.v3 .out{display:none}
+.v2 .hin{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:0}.v2 .hl{display:contents}.v2 #ttl{order:1;width:min(60vw,430px);margin:0 auto 6px}.v2 .hr{order:2;width:100%}.v2 #pinwrap{width:min(64%,720px);margin:-2% auto -3%}.v2 .lede{order:3;margin:0 auto 10px}.v2 .out{order:4;margin:0 auto 18px}.v2 .cta{order:5;justify-content:center}.v2 .hint{display:none}
+@media(max-width:860px){.hin{grid-template-columns:1fr;align-content:start;gap:8px;padding:28px 22px 120px}#ttl{width:min(78vw,380px);margin-bottom:18px}#pinwrap{width:128%;margin:-4% -14% 0 -14%}.hr{order:2}.hl{order:1}.lede{font-size:20px}.out{font-size:16px}.sim{max-width:none}}
+#hp{overflow:visible;width:100%;display:block;cursor:pointer;touch-action:manipulation;user-select:none}#hn{transform-origin:150px 239px;transform:rotate(-12deg);transition:transform .75s cubic-bezier(.4,.1,.2,1)}body.pn #hn{transform:rotate(0);transition:transform .22s cubic-bezier(.3,1.7,.5,1)}
+.ln{margin:0;color:inherit;transition:background .8s,padding .8s,line-height .8s,letter-spacing .8s}.ln .k1,.ln .k2{transition:font-size .8s,font-weight .8s,opacity .8s,letter-spacing .8s;font-style:normal;font-weight:400}
+.ln:not(.hd){color:var(--mid);letter-spacing:-.05em}
+.ln.hd.neg:not(.rest){background:var(--cool);color:#27292b;padding:4px 18px;line-height:1.02}.ln.hd.neg:not(.rest) .k1{font-size:1.95em;font-weight:700}.ln.hd.neg:not(.rest) .k2{font-size:.6em;opacity:.55}
+.ln.hd.pos:not(.rest){background:var(--warm);color:#27292b;padding:64px 22px;line-height:1.6;letter-spacing:.03em}.ln.hd.pos:not(.rest) .k1{font-size:1.45em;font-weight:300;letter-spacing:.09em}
+.ln.rest{padding:0}
+.me{font-style:italic;text-align:right;margin:10px 0 28px;opacity:.9}.nar{font:italic 17px/1.5 Georgia,serif;opacity:.75;margin:26px 0}.who{font:12px 'Courier New',monospace;letter-spacing:.07em;text-transform:uppercase;opacity:.55;margin:0 0 6px}
+.gap{height:10px;transition:height 1.3s;border-left:1px dotted currentColor;margin-left:8px;opacity:.5}
+.ch{list-style:none;padding:0;margin:14px 0}.ch button{border:0;padding:7px 0;text-align:left;font:italic 21px/1.35 Georgia,serif;letter-spacing:0;background:none}.ch button:hover:not(:disabled){background:none;text-decoration:underline;color:inherit}
+.ev{margin:0 0 54px}.dec{margin:14px 0}.dec button{margin-right:10px}
+.echo{font-size:16px;opacity:.5;letter-spacing:.02em}
+#pst{min-height:230px;margin:30px 0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(24px,4vw,46px);line-height:1.15}
+#ph{background:none;border:0;border-bottom:1.5px solid currentColor;color:inherit;font:italic 24px Georgia,serif;padding:6px 2px;width:min(100%,480px)}
+.scrub{height:440vh;padding:0}.stk{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:0 6vw 60px}.stk svg{width:min(100%,860px);overflow:visible}.stk p{margin:0;text-align:center;min-height:2.6em}.spec{display:grid;grid-template-columns:repeat(4,auto);gap:6px 26px;opacity:0;transition:opacity .8s;font:12px 'Courier New',monospace;letter-spacing:.05em;text-transform:uppercase}
+.opt{font:clamp(24px,3.4vw,40px)/1.2 Georgia,serif;padding:.45em 0;display:block;width:100%;text-align:left;border:0;border-top:1px solid currentColor;letter-spacing:0}.opt small{display:block;font:12px 'Courier New',monospace;letter-spacing:.06em;text-transform:uppercase;opacity:.6;margin-top:4px}.opt:hover:not(:disabled){background:none;padding-left:.5em;color:inherit}
+.dark .opt:hover:not(:disabled){color:#ebe7dc}
+.lf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;background:transparent;border:0;box-shadow:none;position:relative;margin:30px 0}.fd{min-width:0;padding:24px 22px 26px;font-size:16px;line-height:1.55;border:1px solid rgba(39,41,43,.2);border-top:3px solid #8a8e86;background:#f8f5ec;box-shadow:0 12px 26px -24px rgba(0,0,0,.5);overflow-wrap:anywhere}.fd:last-child{border-right:1px solid rgba(39,41,43,.2)}.fd h3{font:11px 'Courier New',monospace;letter-spacing:.1em;text-transform:uppercase;margin:0 0 18px;opacity:.65}.fd p{margin:0}.fd strong{font-weight:700}.fd .fd-no{display:block;font:11px 'Courier New',monospace;opacity:.42;margin-bottom:16px}
+@keyframes unf{from{transform:rotateY(-80deg);opacity:0}to{transform:none;opacity:1}}.lf.on .fd{animation:unf .6s both;transform-origin:left}.lf.on .fd:nth-child(2){animation-delay:.25s}.lf.on .fd:nth-child(3){animation-delay:.5s}
+.pn-note{font:italic 22px 'Brush Script MT','Segoe Script',cursive;color:#3b4a55;transform:rotate(-2deg);margin:14px 0}
+.ic{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0}.ic div{width:150px;font:11px/1.4 'Courier New',monospace}.ic svg{width:40px;height:40px;fill:none;stroke:#27292b;stroke-width:2;display:block;margin-bottom:4px}.ic .x{stroke:var(--touch)}
+.key{display:block;margin:16px 0}
+#exit{position:fixed;inset:0;z-index:50;background:var(--bg);color:var(--fg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:6vw;text-align:center}
+#ttrace{width:100%;margin:18px 0}[hidden]{display:none!important}#s5{padding-bottom:70vh}.ev .ln{font-size:clamp(22px,2.5vw,30px)}.ev .nar{font-size:18px}
+@media(max-width:900px){.lf{grid-template-columns:1fr;gap:10px}.fd{padding:20px}.fd:last-child{border-right:1px solid rgba(39,41,43,.2)}}@media(max-width:700px){.spec{grid-template-columns:repeat(2,auto)}#bar .mono{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+#nav{position:fixed;z-index:30;top:0;left:0;right:0;min-height:58px;padding:10px clamp(16px,4vw,56px);display:flex;align-items:center;gap:28px;background:rgba(235,231,220,.94);border-bottom:1px solid rgba(39,41,43,.28);backdrop-filter:blur(12px);font:11px/1.2 'Courier New',monospace;letter-spacing:.07em;text-transform:uppercase}
+#nav .brand{font:700 17px/1 Georgia,serif;letter-spacing:.12em;text-decoration:none}
+#nav .navlinks{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2.4vw,34px);flex:1}
+#nav a{text-decoration:none;opacity:.76}
+#nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+#nav .navcta{border:1px solid currentColor;padding:9px 12px;opacity:1;white-space:nowrap}
+
+.cost-note{margin:54px 0 44px;padding:28px clamp(20px,4vw,42px);border:1px solid rgba(235,231,220,.32);border-left:3px solid #c5c7b0;background:rgba(235,231,220,.055)}
+#s8 .lf .fd{background:#f3efe4;color:#27292b;border-color:rgba(235,231,220,.2);border-top-color:#a7aa98}
+#s8 .opt{font-size:clamp(21px,2.7vw,32px);padding:20px 4px}
+#s8 .opt small{font-size:11px;line-height:1.5;text-transform:none;letter-spacing:.02em}
+
+/* Closing scene: a distinct final brand plate */
+#s9{min-height:100svh;padding:clamp(100px,14vh,170px) clamp(24px,8vw,120px) 150px;background:#27292b;color:#ebe7dc;position:relative;isolation:isolate;overflow:hidden;border-top:1px solid rgba(235,231,220,.45)}
+#s9:before{content:"";position:absolute;z-index:-1;width:min(64vw,760px);aspect-ratio:1;border:1px solid rgba(235,231,220,.15);border-radius:50%;right:-18vw;top:50%;transform:translateY(-50%);box-shadow:0 0 0 44px rgba(235,231,220,.025),0 0 0 110px rgba(235,231,220,.02)}
+#s9:after{content:"ТАКТ";position:absolute;z-index:-1;right:5vw;bottom:2vh;font:clamp(90px,18vw,260px)/.8 Georgia,serif;letter-spacing:.08em;color:rgba(235,231,220,.035);pointer-events:none}
+#s9 .closing{max-width:1060px;margin:0 auto;position:relative}
+#s9 .close-kicker{display:flex;align-items:center;gap:14px;margin-bottom:clamp(46px,9vh,100px);opacity:.7}
+#s9 .close-kicker:after{content:"";height:1px;background:currentColor;opacity:.5;flex:1}
+#s9 #fin{font-size:clamp(48px,8.5vw,112px);line-height:.98;letter-spacing:-.055em;max-width:950px;margin:0 0 clamp(28px,5vh,54px)}
+#s9 #final-copy{font-size:clamp(19px,2.2vw,26px);line-height:1.45;max-width:620px;color:rgba(235,231,220,.82)}
+#s9 #final-copy strong{font-weight:400;color:#ebe7dc}
+#s9 .close-rule{width:100%;height:1px;background:rgba(235,231,220,.35);margin:clamp(48px,9vh,100px) 0 26px}
+#s9 .close-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;flex-wrap:wrap}
+#s9 .close-note{font:11px/1.6 'Courier New',monospace;letter-spacing:.08em;text-transform:uppercase;opacity:.6;max-width:300px}
+#s9 .close-actions{display:flex;gap:12px;flex-wrap:wrap}
+#s9 .primary{background:#ebe7dc;color:#27292b}
+#s9 button:not(.primary){border-color:rgba(235,231,220,.65);color:#ebe7dc}
+#s9 button:hover:not(:disabled){background:#ebe7dc;color:#27292b}
+@media(max-width:700px){#s9{padding:105px 24px 145px}#s9 .close-kicker{margin-bottom:54px}#s9 .close-bottom{align-items:flex-start}#s9:before{width:95vw;right:-48vw}}
+
+.hin{padding-top:88px}
+.sc{scroll-margin-top:68px}
+@media(max-width:700px){#nav{gap:14px;padding:10px 14px;min-height:54px}#nav .navlinks{justify-content:flex-start;overflow-x:auto;gap:16px;scrollbar-width:none}#nav .navlinks::-webkit-scrollbar{display:none}#nav .navlinks a{white-space:nowrap;font-size:10px}#nav .navcta{display:none}#nav .brand{font-size:15px}.hin{padding:76px 22px 120px}}
+</style></head><body>
+<nav id="nav" aria-label="Навигация по лендингу">
+  <a class="brand" href="#top">ТАКТ</a>
+  <div class="navlinks">
+    <a href="#s3">Принцип</a>
+    <a href="#s2">Проверить</a>
+    <a href="#s4">В разговоре</a>
+    <a href="#s7">Как пользоваться</a>
+  </div>
+  <a class="navcta" href="#s2">Испытать действие ↗</a>
+</nav>
+<header id="top"><svg class="bg" aria-hidden="true" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><defs><filter id="linen" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.85" numOctaves="2" seed="4" result="h"/><feTurbulence type="fractalNoise" baseFrequency="0.85 0.012" numOctaves="2" seed="11" result="v"/><feComposite in="h" in2="v" operator="arithmetic" k1="1.35" k2="0" k3="0" k4="0.02" result="w"/><feDiffuseLighting in="w" lighting-color="#efe9dc" surfaceScale="0.85" diffuseConstant="1.12"><feDistantLight azimuth="215" elevation="58"/></feDiffuseLighting></filter><filter id="soft"><feGaussianBlur stdDeviation="20"/></filter></defs><rect width="1600" height="1000" filter="url(#linen)"/><g filter="url(#soft)"><path d="M1010 -40L1250 -40L770 1040L530 1040Z" fill="#fffaf0" opacity=".34"/><path d="M1330 -40L1460 -40L980 1040L850 1040Z" fill="#fffaf0" opacity=".22"/><path d="M700 -40L860 -40L380 1040L220 1040Z" fill="#3b4a55" opacity=".12"/><path d="M1500 300L1700 300L1700 1040L1180 1040Z" fill="#3b4a55" opacity=".10"/></g></svg>
+<div class="hin"><div class="hl"><svg id="ttl" role="img" aria-label="ТАКТ"></svg>
+<p class="lede">Булавка приглушает первую эмоциональную реакцию на чужие слова, не меняя их смысла.</p>
+ <p class="out">И обида, и нежность доходят до вас — только без мгновенного эмоционального отклика.</p>
+<div class="cta"><a href="#s2"><button class="primary">Испытать действие</button></a></div></div>
+<div class="hr"><div id="pinwrap"><svg id="hp" viewBox="0 0 760 470" role="button" tabindex="0" aria-pressed="false" aria-label="Булавка. Удерживайте, чтобы застегнуть; нажмите, чтобы снять"><defs>
+<g id="ps"><g id="hn"><path d="M150 214H574L616 221L574 228H150Z" fill="#000"/></g><rect x="150" y="251" width="440" height="14" rx="7" fill="#000"/><circle cx="150" cy="239" r="27" fill="none" stroke="#000" stroke-width="12"/><circle cx="150" cy="239" r="13" fill="none" stroke="#000" stroke-width="7"/></g><rect id="cap" x="568" y="196" width="78" height="86" rx="16" fill="#000"/>
+<filter id="metal" x="-6%" y="-10%" width="112%" height="125%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="2.6" result="bump"/><feDiffuseLighting in="bump" surfaceScale="6" diffuseConstant="1.05" lighting-color="#b9bdbf" result="dif"><feDistantLight id="l1" azimuth="225" elevation="40"/></feDiffuseLighting><feComposite in="dif" in2="SourceAlpha" operator="in" result="d2"/><feSpecularLighting in="bump" surfaceScale="7" specularConstant="1.25" specularExponent="34" lighting-color="#ffffff" result="sp"><feDistantLight id="l2" azimuth="225" elevation="40"/></feSpecularLighting><feComposite in="sp" in2="SourceAlpha" operator="in" result="s2"/><feBlend in="s2" in2="d2" mode="screen"/></filter><filter id="capm" x="-10%" y="-10%" width="120%" height="125%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="8" result="bump"/><feDiffuseLighting in="bump" surfaceScale="14" diffuseConstant="1.05" lighting-color="#b9bdbf" result="dif"><feDistantLight id="l3" azimuth="225" elevation="40"/></feDiffuseLighting><feComposite in="dif" in2="SourceAlpha" operator="in" result="d2"/><feSpecularLighting in="bump" surfaceScale="14" specularConstant="1.2" specularExponent="30" lighting-color="#ffffff" result="sp"><feDistantLight id="l4" azimuth="225" elevation="40"/></feSpecularLighting><feComposite in="sp" in2="SourceAlpha" operator="in" result="s2"/><feBlend in="s2" in2="d2" mode="screen"/></filter>
+<filter id="shd" x="-10%" y="-20%" width="130%" height="160%"><feGaussianBlur stdDeviation="9"/><feColorMatrix values="0 0 0 0 .13 0 0 0 0 .15 0 0 0 0 .17 0 0 0 .42 0"/></filter></defs>
+<g transform="rotate(-13 380 240)"><g filter="url(#shd)" transform="translate(22 34)"><use href="#ps"/><use href="#cap"/></g><use href="#ps" filter="url(#metal)"/><use href="#cap" filter="url(#capm)"/><circle id="hring" cx="607" cy="239" r="56" fill="none" stroke="var(--touch)" stroke-width="3" stroke-dasharray="352" stroke-dashoffset="352"/></g></svg></div></div></div></header>
+<section id="s2" class="sc dark"><div class="in">
+<p class="big">Какая фраза до сих пор звучит в вас?</p>
+<p class="mono" style="opacity:.7">Напишите её. Она не сохраняется и никуда не уходит.</p>
+<p><input id="ph" maxlength="90" aria-label="Фраза" placeholder="Например: Ты хоть раз приезжала за эти три года?"> <button id="phb">Услышать</button> <button id="phx">Подставить пример</button></p>
+<div id="pst" aria-live="polite"></div>
+<p style="text-align:center"><button id="pp" class="hold" hidden>Удерживайте: приколоть булавку</button></p>
+<p id="pn" class="big" style="text-align:center" hidden>Слова те же.</p>
+<p style="text-align:center"><a id="nx2" href="#s3" class="mono" hidden>Дальше ↓</a></p>
+</div></section>
+<section id="s3" class="sc scrub"><div class="stk">
+<svg id="sv" viewBox="0 0 760 420" role="img" aria-label="Булавка разбирается на детали и собирается"><g transform="rotate(-8 380 220)">
+<g id="x1" style="transform-origin:150px 220px"><path d="M150 195H574L616 202L574 209H150Z" fill="#000" filter="url(#metal)"/></g>
+<g id="x2"><rect x="150" y="232" width="440" height="14" rx="7" fill="#000" filter="url(#metal)"/></g>
+<g id="x3"><circle cx="150" cy="220" r="27" fill="none" stroke="#000" stroke-width="12" filter="url(#metal)"/><circle cx="150" cy="220" r="13" fill="none" stroke="#000" stroke-width="7" filter="url(#metal)"/></g>
+<g id="x4"><rect x="568" y="177" width="78" height="86" rx="16" fill="#000" filter="url(#capm)"/></g>
+<g id="xl" opacity="0" style="transition:opacity .5s;font:13px 'Courier New',monospace;letter-spacing:.08em;fill:#27292b"><text x="330" y="82">ИГЛА</text><text x="30" y="290">ВИТОК</text><text x="640" y="170">ЗАМОК</text><text x="330" y="372">СТЕРЖЕНЬ</text></g></g></svg>
+<p id="s3t" class="big"></p>
+<div id="s3s" class="spec"><span>смысл слов сохраняется</span><span>первая реакция блокируется</span><span>действует на любые слова</span><span>эффект временный</span></div>
+</div></section>
+<section id="s4" class="sc olive"><div class="in">
+<p class="mono">Суббота, 9:40. Загородный дом.</p>
+<p class="big">Мама попросила Веру приехать: «Нам нужно поговорить о доме».</p>
+<p class="big">Вера не была здесь три года.</p>
+<button id="o1" class="opt hold"><span>Приколоть булавку и войти</span><small>удерживайте</small></button>
+<button id="o2" class="opt">Войти без булавки</button>
+<button id="o3" class="opt" style="border-bottom:1px solid currentColor">Уйти</button>
+</div></section>
+<section id="s5" class="sc paper" hidden><div class="in" id="kt"></div></section>
+<section id="s6" class="sc grey" hidden style="min-height:150vh"><div class="in">
+<p class="big">Вера выходит в коридор. На гвозде у двери висит ключ от мастерской. Он всегда там висел.</p>
+<svg class="key" viewBox="0 0 220 90" width="220" aria-hidden="true"><g fill="none" stroke="#27292b" stroke-width="2.4"><path d="M10 6L22 20"/><circle cx="30" cy="30" r="3.5" fill="#27292b"/><path d="M30 33V70"/><circle cx="30" cy="78" r="9"/><path d="M39 78H110M96 78V90M104 78V86"/></g></svg>
+<div id="s6a" hidden><p class="nar">Булавка всё ещё на ней.</p><button id="unp">Снять булавку</button></div>
+<div id="s6b" hidden><p class="big" style="margin-top:12vh">Теперь слова снова доходят сразу.</p><div style="height:40vh"></div><p class="nar">Из кухни ничего не слышно.</p>
+<ul class="ch" id="s6c"><li><button id="r1">— «Мам, что ты сказала про ключ?»</button></li><li><button id="r2">— Просто взять ключ.</button></li></ul>
+<div id="s6d"></div></div></div></section>
+<section id="s7" class="sc paper"><div class="in" style="max-width:980px">
+<p class="mono">ТАКТ · инструкция</p><p class="big">Как пользоваться булавкой</p><p>Это не постоянная защита. ТАКТ рассчитан на отдельный разговор, когда вам важно сначала услышать слова целиком, а затем решить, как на них ответить.</p>
+<p><button id="un">Развернуть</button></p>
+<div class="lf" id="lf"><div class="fd"><span class="fd-no">01 / ПРИМЕНЕНИЕ</span><h3>Как носить</h3><p><strong>Застегните перед разговором.</strong> Снимите, когда захотите снова воспринимать слова вместе с привычным эмоциональным откликом.</p></div>
+<div class="fd"><span class="fd-no">02 / ДЕЙСТВИЕ</span><h3>Что остаётся</h3><p><strong>Слова и их смысл.</strong> Приглушается первая эмоциональная реакция — на неприятные и тёплые слова одинаково. Пропущенный момент нельзя воспроизвести: повторённая фраза уже звучит иначе.</p></div>
+<div class="fd"><span class="fd-no">03 / ОГРАНИЧЕНИЕ</span><h3>О чём помнить</h3><p><strong>Булавка не оценивает ситуацию.</strong> Она не различает упрёк и угрозу, не определяет безопасность и не меняет поведение собеседника. Не используйте её там, где важно сразу заметить опасность или нарушение границ.</p></div></div>
+<div class="ic" id="ic"></div><p class="pn-note">Не надевай, если хочешь, чтобы тебя тронуло.</p>
+<p><a id="nx7" href="#s8" class="mono" hidden>Когда такая пауза может пригодиться ↓</a></p></div></section>
+<section id="s8" class="sc dark" hidden style="min-height:100vh"><div class="in" style="max-width:980px">
+<p class="mono" style="opacity:.7">ТАКТ · ситуации использования</p>
+<p class="big" style="max-width:17em">Не чтобы не чувствовать. Чтобы не отвечать в ту же секунду.</p>
+<p style="max-width:650px;opacity:.78">ТАКТ приглушает первую эмоциональную реакцию на обращённые к вам слова. Вы слышите фразу и понимаете её смысл, но привычный мгновенный отклик не возникает.</p>
+<div class="lf" style="margin-top:42px">
+  <div class="fd"><span class="fd-no">01 / ПЕРЕД РАЗГОВОРОМ</span><h3>Дослушать</h3><p>Когда хочется услышать человека до конца, не отвечая на первую интонацию.</p></div>
+  <div class="fd"><span class="fd-no">02 / В МОМЕНТ НАПРЯЖЕНИЯ</span><h3>Разобраться</h3><p>Когда за резкостью может стоять вопрос, просьба или факт. Булавка не угадает, что за ними — это решать вам.</p></div>
+  <div class="fd"><span class="fd-no">03 / НА ВЫБРАННОЕ ВРЕМЯ</span><h3>Снять</h3><p>Застегнуть перед разговором и снять, когда снова захотите воспринимать слова с привычным эмоциональным откликом.</p></div>
+</div>
+<div class="cost-note"><p class="mono" style="opacity:.65">У ЭТОЙ ПАУЗЫ ЕСТЬ ЦЕНА</p><p class="big" style="max-width:18em;margin:8px 0 14px">Булавка не выбирает, что пропустить.</p><p style="max-width:650px;opacity:.78">Вместе с упрёком приглушится искренняя похвала. Вместе с давлением — слова поддержки. ТАКТ одинаково действует на неприятные и тёплые слова.</p></div>
+<p class="mono" style="margin-top:48px;opacity:.7">РЕШЕНИЕ ОСТАЁТСЯ ЗА ВАМИ</p>
+<p class="big">В каком случае вам могла бы понадобиться такая пауза?</p>
+<button class="opt" data-f="0">Перед разговором, которого я боюсь.<small>Мне важно сначала дослушать, а потом ответить.</small></button>
+<button class="opt" data-f="1">Когда мне важно не сорваться на первую интонацию.<small>Я хочу услышать смысл, прежде чем реагировать.</small></button>
+<button class="opt" data-f="2" style="border-bottom:1px solid currentColor">Ни в каком. Мне важно чувствовать сразу.<small>Я предпочитаю слышать и смысл, и эмоциональный отклик одновременно.</small></button>
+</div></section>
+<section id="s9" class="sc" hidden>
+  <div class="closing">
+    <p class="mono close-kicker">ТАКТ <span>·</span> английская булавка для паузы</p>
+    <p id="fin">Пауза — тоже выбор.</p>
+    <p id="final-copy">ТАКТ не должен быть застёгнут всегда.<br><strong>Иногда важно услышать всё сразу.</strong></p>
+    <div class="close-rule"></div>
+    <div class="close-bottom">
+      <p class="close-note">Слова остаются.<br>Первая реакция — нет.<br><br>Используйте только тогда,<br>когда такая пауза вам нужна.</p>
+      <div class="close-actions">
+        <a href="#s2"><button class="primary">Примерить ТАКТ</button></a>
+        <a href="#top"><button>Вернуться к началу ↑</button></a>
+      </div>
+    </div>
+  </div>
+</section>
+<div id="exit" hidden><p class="big">Вы вышли.</p><p>Ничего не сохранено и ничего не изменилось.</p><p><button id="back">Вернуться</button> <button id="rst">Начать сначала</button></p></div>
+<div id="bar"><button id="gb" class="hold" aria-pressed="false"><span>Булавка: снята</span></button><span class="mono">удерживайте — застегнуть · нажмите — снять</span><button id="ex">Выйти</button></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+let pin=false,ring=null;
+function setPin(v){pin=v;document.body.classList.toggle('pn',v);$('#gb span').textContent='Булавка: '+(v?'застёгнута':'снята');$('#gb').setAttribute('aria-pressed',v);$('#hp').setAttribute('aria-pressed',v);if(v&&navigator.vibrate)navigator.vibrate([18,40,18]);sync2();upd4()}
+function fast(el,rg){
+ let timer=null,down=false,completed=false,anim=null,pointerId=null;
+ const reset=()=>{clearTimeout(timer);timer=null;el.classList.remove('h');if(anim){anim.cancel();anim=null}if(rg)rg.setAttribute('stroke-dashoffset','352')};
+ el.addEventListener('pointerdown',e=>{
+  if(e.button!==undefined&&e.button!==0)return;
+  e.preventDefault();down=true;completed=false;pointerId=e.pointerId;
+  try{el.setPointerCapture(pointerId)}catch(_){}
+  if(pin)return;
+  el.classList.add('h');
+  if(rg)anim=rg.animate([{strokeDashoffset:352},{strokeDashoffset:0}],{duration:RM()?1:700,fill:'forwards'});
+  timer=setTimeout(()=>{timer=null;completed=true;el.classList.remove('h');if(rg)rg.setAttribute('stroke-dashoffset','0');setPin(true)},RM()?1:700);
+ });
+ el.addEventListener('pointerup',e=>{
+  if(!down)return;down=false;
+  const wasCompleted=completed;reset();
+  if(pin&&!wasCompleted)setPin(false);
+  completed=false;pointerId=null;
+ });
+ el.addEventListener('pointercancel',()=>{down=false;completed=false;pointerId=null;reset()});
+ el.addEventListener('lostpointercapture',()=>{if(down){down=false;completed=false;pointerId=null;reset()}});
+ el.addEventListener('click',e=>{e.preventDefault();e.stopPropagation()});
+ el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)setPin(!pin)}});
+}
+function holdAct(el,act){let t=0,sk=false;const stop=()=>{clearTimeout(t);el.classList.remove('h')};
+el.addEventListener('pointerdown',()=>{sk=true;if(pin)return;el.classList.add('h');t=setTimeout(()=>{stop();sk='d';act()},RM()?1:600)});
+['pointerup','pointerleave','pointercancel'].forEach(e=>el.addEventListener(e,stop));
+el.addEventListener('click',()=>{if(sk==='d'){sk=false;return}if(sk===true&&!pin){sk=false;return}sk=false;act()})}
+fast($('#gb'));fast($('#hp'),$('#hring'));
+// dot title
+const GL={'Т':['11111','00100','00100','00100','00100','00100','00100'],'А':['01110','10001','10001','11111','10001','10001','10001'],'К':['10001','10010','10100','11000','10100','10010','10001']};
+ (function(){let o='',C=10;const word=(w,y0,cl)=>{let x=0;for(const ch of w){const g=GL[ch];g.forEach((row,j)=>[...row].forEach((v,i)=>{if(v=='1')o+=`<circle class="${cl}" cx="${(x+i)*C+C/2}" cy="${(y0+j)*C+C/2}" r="${(3.5+((x+i)*7+j*3)%3*.12).toFixed(2)}"/>`}));x+=g[0].length+1}};word('ТАКТ',0,'dt');const t=$('#ttl');t.setAttribute('viewBox','0 0 230 90');t.innerHTML=o})();
+$('#hp').addEventListener('pointermove',e=>{const r=$('#hp').getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,az=190+x*80,el=24+(1-y)*34;['l1','l2','l3','l4'].forEach(i=>{$('#'+i).setAttribute('azimuth',az);$('#'+i).setAttribute('elevation',el)})});
+addEventListener('scroll',()=>{const p=Math.min(1,scrollY/innerHeight);$('#pinwrap').style.transform=`translateY(${p*60}px) rotate(${p*4}deg)`;$('.hl').style.opacity=Math.max(0,1-p*1.15);scrub();chk()},{passive:true});
+// text format
+const fmt=t=>t.replace(/\*(.+?)\*/g,'<b class="k1">$1</b>').replace(/_(.+?)_/g,'<i class="k2">$1</i>');
+const mark=t=>{const w=t.split(/\s+/),ix=w.map((x,i)=>[x.replace(/[^\p{L}]/gu,'').length,i]).sort((a,b)=>b[0]-a[0]).slice(0,2).map(x=>x[1]);return w.map((x,i)=>ix.includes(i)?'*'+x+'*':'_'+x+'_').join(' ')};
+// Z2 phrase
+let ph2=null;const EX1='Ты хоть раз приезжала за эти три года?';
+function show2(){const v=$('#ph').value.trim()||EX1;setPin(false);$('#pst').innerHTML=`<p class="ln neg hd" id="pb">${fmt(mark(v))}</p>`;ph2=$('#pb');$('#pp').hidden=true;setTimeout(()=>{$('#pp').hidden=false},RM()?0:1800)}
+function sync2(){if(!ph2)return;ph2.classList.toggle('rest',pin);$('#pn').hidden=!pin;$('#nx2').hidden=!pin}
+$('#phb').onclick=show2;$('#phx').onclick=()=>{$('#ph').value=EX1;show2()};$('#ph').addEventListener('keydown',e=>{if(e.key=='Enter')show2()});
+fast($('#pp'));$('#pp').addEventListener('pointerdown',()=>{});
+// Z3 scrub
+function scrub(){const r=$('#s3').getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const p=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight))),sm=x=>x*x*(3-2*x);
+let e=p<.12?0:p<.38?(p-.12)/.26:p<.62?1:p<.84?1-(p-.62)/.22:0;e=sm(Math.max(0,Math.min(1,e)));const ang=p<.84?-14:p<.94?-14*(1-(p-.84)/.1):0;
+$('#x1').style.transform=`translate(0,${-70*e}px) rotate(${ang}deg)`;$('#x2').style.transform=`translate(0,${62*e}px)`;$('#x3').style.transform=`translate(${-70*e}px,0)`;$('#x4').style.transform=`translate(${70*e}px,0)`;$('#xl').setAttribute('opacity',e>.6?1:0);
+$('#s3t').textContent=p<.12?'Булавка. Обычная.':p<.62?'Четыре детали. Одна из них — замок.':'Закрытый замок включает закон: слова доходят целиком, первая реакция — нет.';$('#s3s').style.opacity=p>.95?1:0}
+// Z4 gate
+function upd4(){const a=$('#o1');if(!a)return;a.querySelector('span').textContent=pin?'Войти с булавкой':'Приколоть булавку и войти';a.querySelector('small').textContent=pin?'нажмите':'удерживайте'}
+function start(){if($('#s5').hidden===false)return;$('#s5').hidden=false;$$('#s4 .opt').forEach(b=>b.disabled=true);addBeat(0);setTimeout(()=>$('#s5').scrollIntoView(),50)}
+holdAct($('#o1'),()=>{if(!pin)setPin(true);start()});$('#o2').onclick=()=>{if(pin)setPin(false);start()};$('#o3').onclick=()=>{$('#exit').hidden=false};
+// Z5 kitchen
+const B=[
+{t:'neu',m:'Проходи. Чайник только закипел. Тапки там, где всегда стояли.',c:['Привет, мам.','Тапки те же?','Ты похудела.']},
+{t:'neg',m:'Я *решила продать загородный дом*. _Сегодня после обеда приедут смотреть. Хороший человек, не торгуется._',c:['Ты мне ничего не говорила.','Кто покупатель?','Давай сначала чаю.']},
+{t:'neg',m:'А ты *хоть раз* приезжала? За три года. _Крыша течёт, я одна лезла на лестницу, потом спина неделю._',c:['Ты могла позвонить.','Почему ты не сказала про крышу?','Мне здесь тяжело без папы.'],decide:1},
+{t:'pos',m:'Он тут каждую полку сам строил. Я ходила и ругалась на опилки. А теперь *опилок нет*, и ругаться не на что.',c:['Мам…','Я скучаю по опилкам.','Ты скучаешь по нему.']},
+{t:'pos',m:'Ключ от мастерской *я покупателю не отдам*. _Он на гвозде, где всегда._',c:['Спасибо.','Хорошо.','…']},
+{t:'neu',m:'Иди руки мой, чай остынет.',c:['Иду.','Я останусь до вечера.','Мне надо ехать.']}];
+const H=[],R=[];const kt=$('#kt');
+const bt=i=>(i==3&&R[2]==2?'Знаю, что тяжело. ':'')+B[i].m;
+function addBeat(i){kt.insertAdjacentHTML('beforeend',`<article class="ev" data-i="${i}"><p class="who">Мама</p><p class="ln ${B[i].t}">${B[i].m.replace(/[*_]/g,'').replace(/[^\s«»—,.?!:]/g,'█')}</p><div class="gap"></div><div class="rp"></div></article>`)}
+function hear(a){const i=+a.dataset.i,p=pin;H[i]={pin:p,t:B[i].t,line:bt(i).replace(/[*_]/g,'')};const l=a.querySelector('.ln');l.innerHTML=fmt(bt(i));l.classList.add('hd');if(p)l.classList.add('rest');a.querySelector('.gap').style.height=p?'150px':'10px';setTimeout(()=>choices(a,i),RM()?0:(p?1500:400))}
+function choices(a,i){a.querySelector('.rp').innerHTML='<ul class="ch">'+B[i].c.map((c,k)=>`<li><button data-k="${k}">— ${c}</button></li>`).join('')+'</ul>';a.querySelectorAll('.ch button').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;R[i]=k;a.querySelector('.rp').innerHTML=`<p class="me">— ${B[i].c[k]}</p>`;B[i].decide?decide():nxt(i)})}
+function nxt(i){if(i+1<B.length)addBeat(i+1);else end5()}
+function decide(){const rp=$$('.ev .rp').pop();rp.insertAdjacentHTML('beforeend',`<p class="nar">Мать отворачивается к плите. Слышно, как гудит холодильник.</p><div class="dec"><span class="k">${pin?'Булавка на Вере':'Булавка в кармане'}</span><br><button id="d1">${pin?'Оставить':'Не надевать'}</button><button id="d2" class="hold">${pin?'Снять':'Надеть (удерживайте)'}</button></div>`);
+const go=()=>{$('#d1').disabled=$('#d2').disabled=true;nxt(2)};$('#d1').onclick=go;if(pin)$('#d2').onclick=()=>{setPin(false);go()};else holdAct($('#d2'),()=>{setPin(true);go()})}
+function chk(){const a=$('.ev:not(:has(.hd))');if(!a)return;const r=a.querySelector('.ln').getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight*.55)hear(a)}
+function end5(){$('#s6').hidden=false;kt.insertAdjacentHTML('beforeend','<p style="margin:40px 0"><a class="mono" href="#s6">Вера выходит в коридор ↓</a></p>');init6()}
+// Z6 hallway
+function init6(){if(pin)$('#s6a').hidden=false;else rev6()}
+$('#unp').onclick=()=>{setPin(false);$('#s6a').hidden=true;rev6()};
+function rev6(){$('#s6b').hidden=false}
+function out6(echo){$$('#s6c button').forEach(b=>b.disabled=true);const k=H[4]||{};$('#s6d').innerHTML=(echo?'<p class="echo">Я же сказала. Он на гвозде, где всегда.</p><p class="nar">Второй раз — не то, что было в первый.</p>':'<p class="nar">Ключ холодный и лёгкий. Что мать сказала про него на кухне, она больше так не скажет.</p>')+`<p class="nar">${k.pin?'Вера помнит каждое слово. Больше ничего.':'Вера помнит, как это прозвучало. Повторить это нельзя.'}</p><p><a class="mono" href="#s7" id="nx6">Дальше ↓</a></p>`;$('#s7').hidden=false}
+$('#r1').onclick=()=>out6(1);$('#r2').onclick=()=>out6(0);
+// Z7 leaflet
+const IC=[['<path d="M6 14h32l-4 22H10zM12 24q5-4 10 0t10 0"/>','Не стирать: не носить, где нужен сигнал опасности'],['<path d="M22 6L40 38H4z"/>','Не отбеливать: нельзя убрать только тяжёлое'],['<path d="M6 32h32c0-10-8-18-18-18H12v18zM8 37h30"/>','Не гладить: ровность может казаться холодом'],['<circle cx="22" cy="22" r="16"/>','Не отжимать: пропущенное не вернуть'],['<rect x="6" y="6" width="32" height="32"/><circle cx="22" cy="22" r="11"/>','Не носить постоянно: снимайте, когда нужны слова целиком']];
+$('#ic').innerHTML=IC.map(x=>`<div><svg viewBox="0 0 44 44">${x[0]}<path class="x" d="M4 4L40 40M40 4L4 40"/></svg>${x[1]}</div>`).join('');
+$('#un').onclick=()=>{$('#lf').classList.add('on');$('#un').disabled=true;$('#nx7').hidden=false;$('#s8').hidden=false};
+// Z8-9: reader-oriented close, not a report about Vera's conversation
+$$('#s8 .opt').forEach(b=>b.onclick=()=>{
+  $$('#s8 .opt').forEach(x=>x.disabled=true);
+  $('#s9').hidden=false;
+  $('#s9').scrollIntoView({behavior:RM()?'auto':'smooth'});
+});
+$('#rst').onclick=()=>location.reload();$('#ex').onclick=()=>{$('#exit').hidden=false};$('#back').onclick=()=>{$('#exit').hidden=true};addEventListener('keydown',e=>{if(e.key=='Escape')$('#exit').hidden=true});
+scrub();upd4();
+</script></body></html>
